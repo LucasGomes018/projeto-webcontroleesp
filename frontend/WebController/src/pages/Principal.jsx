@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import { PiHouseBold, PiUserFill } from "react-icons/pi";
-import { MdSettings, MdMenu, MdClose } from "react-icons/md";
+import { MdSettings, MdMenu, MdClose, MdTheaters, MdThermostat, MdThermostatAuto, MdOutlineThermostat } from "react-icons/md";
 import { BiSolidBookBookmark } from "react-icons/bi";
-import { GiLightBulb, GiBuoy } from "react-icons/gi";
+import { GiLightBulb, GiBuoy, GiGroundSprout } from "react-icons/gi";
 
 import TelaLed from "./TelaLed";
 import BoiaStatus from "./BoiaStatus";
+import TempUmidStatus from "./TempUmidStatus";
+import SensorSolo from "./SensorSolo";
 
 export default function Principal() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -46,6 +48,22 @@ export default function Principal() {
               <GiBuoy className="w-5 h-5" />
               <span className="font-semibold">Tela Boia</span>
             </Link>
+            <Link
+              to="/telaTempUmid"
+              onClick={() => setMenuAberto(false)}
+              className="flex items-center gap-4 p-2 rounded hover:bg-gray-700 "
+            >
+              <MdOutlineThermostat className="w-5 h-5" />
+              <span className="font-semibold">Tela Temp e Umid</span>
+            </Link>
+            <Link
+              to="/telaSensorSolo"
+              onClick={() => setMenuAberto(false)}
+              className="flex items-center gap-4 p-2 rounded hover:bg-gray-700 "
+            >
+              <GiGroundSprout className="w-5 h-5" />
+              <span className="font-semibold">Sensor Solo</span>
+            </Link>
           </nav>
       </section>
 
@@ -59,6 +77,8 @@ export default function Principal() {
                 <Route path="/" element={<TelaLed />} />
                 <Route path="/telaled" element={<TelaLed />} />
                 <Route path="/telaBoia" element={<BoiaStatus />} />
+                <Route path="/telaTempUmid" element={<TempUmidStatus />} />
+                <Route path="/telaSensorSolo" element={<SensorSolo />} />
             </Routes>
         </main>
       </section>

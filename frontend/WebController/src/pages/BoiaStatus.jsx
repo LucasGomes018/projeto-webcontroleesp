@@ -18,7 +18,7 @@ export default function BoiaStatus() {
     buscarStatus();
     const intervalo = setInterval(buscarStatus, 5000);
     return () => clearInterval(intervalo);
-  });
+  }, []);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh]">

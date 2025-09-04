@@ -10,6 +10,10 @@ const MQTT_PASSWORD = "TesteSenai1";
 const TOPICO_STATUS = "aulaLed/19/status";
 const TOPICO_COMANDO_LED = "aulaLed/19/estadoLed";
 const STATUS_BOIA = "projeto/19/statusBoia";
+const TEMPERATURA = "projeto/19/temperatura";
+const UMIDADE = "projeto/19/umidade";
+const SENSOR_UMIDADE = "projeto/19/sensorUmidade";
+const CONDICAO_SOLO = "projeto/19/condicaoSolo";
 
 let mqttClient;
 let subscriptions = {};
@@ -43,15 +47,35 @@ function conectarMqtt() {
         console.log(`Inscrito no tópico: ${STATUS_BOIA}`);
       }
     });
+    mqttClient.subscribe(TEMPERATURA, (err) => {
+      if (!err) {
+        console.log(`Inscrito no tópico: ${TEMPERATURA}`);
+      }
+    });
+    mqttClient.subscribe(UMIDADE, (err) => {
+      if (!err) {
+        console.log(`Inscrito no tópico: ${UMIDADE}`);
+      }
+    });
+    mqttClient.subscribe(SENSOR_UMIDADE, (err) => {
+      if (!err) {
+        console.log(`Inscrito no tópico: ${SENSOR_UMIDADE}`);
+      }
+    });
+    mqttClient.subscribe(CONDICAO_SOLO, (err) => {
+      if (!err) {
+        console.log(`Inscrito no tópico: ${CONDICAO_SOLO}`);
+      }
+    });
   });
-  mqttClient.on('message', (topic, message) => {
+  mqttClient.on("message", (topic, message) => {
     // Verificar se existe um tópico na lista de assinaturas
     if (subscriptions[topic]) {
       subscriptions[topic](message.toString());
     }
-  })
-  mqttClient.on("error", (error) => console.error('Erro de conexão', error));
-  mqttClient.on("close", () => console.log('Conexão MQTT fechada'));
+  });
+  mqttClient.on("error", (error) => console.error("Erro de conexão", error));
+  mqttClient.on("close", () => console.log("Conexão MQTT fechada"));
 }
 
 // Registrar função de callback para um tópico especifico
@@ -61,13 +85,22 @@ function onMessage(topic, callback) {
 
 function publicar(topic, message) {
   if (mqttClient && mqttClient.connected) {
-    mqttClient.publish(topic, message, {retain: true});
+    mqttClient.publish(topic, message, { retain: true });
     console.log(`Publicado no tópico ${topic}: ${message}`);
   } else {
-    console.error('Erro ao publicar, cliente não está conectado');
-    
+    console.error("Erro ao publicar, cliente não está conectado");
   }
 }
 
 conectarMqtt();
-export { onMessage, TOPICO_STATUS, TOPICO_COMANDO_LED, STATUS_BOIA, publicar }
+export {
+  onMessage,
+  TOPICO_STATUS,
+  TOPICO_COMANDO_LED,
+  STATUS_BOIA,
+  TEMPERATURA,
+  UMIDADE,
+  SENSOR_UMIDADE,
+  CONDICAO_SOLO,
+  publicar,
+};

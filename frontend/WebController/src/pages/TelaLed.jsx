@@ -35,7 +35,7 @@ export default function TelaLed() {
     buscarStatus();
     const intervalo = setInterval(buscarStatus, 5000);
     return () => clearInterval(intervalo);
-  });
+  }, []);
 
   return (
     <div className="flex items-center justify-center">
